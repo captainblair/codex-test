@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory API</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Flask REST API</p>
+          <h1 id="page-title">Inventory</h1>
+        </div>
+        <div class="status-pill" id="api-status">Checking API...</div>
+      </section>
+
+      <section class="workspace">
+        <form class="item-form" id="item-form">
+          <h2 id="form-title">Add item</h2>
+          <input type="hidden" id="item-id">
+
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="off" required>
+
+          <label for="price">Price</label>
+          <input id="price" name="price" type="number" step="0.01" min="0" required>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button" id="submit-button">Add item</button>
+            <button type="button" class="secondary-button" id="cancel-button" hidden>Cancel</button>
+          </div>
+
+          <p class="form-message" id="form-message" role="status"></p>
+        </form>
+
+        <section class="inventory-panel" aria-labelledby="items-title">
+          <div class="panel-header">
+            <div>
+              <h2 id="items-title">Items</h2>
+              <p id="item-count">0 items</p>
+            </div>
+            <button type="button" class="secondary-button" id="refresh-button">Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="items-body">
+                <tr>
+                  <td colspan="4">Loading items...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
